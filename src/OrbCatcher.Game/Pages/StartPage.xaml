@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="OrbCatcher.Pages.StartPage"
+             Title="Orb Catcher"
+             Shell.NavBarIsVisible="False"
+             Background="{StaticResource SkyBrush}">
+
+    <Grid RowDefinitions="*,Auto,*" Padding="28">
+
+        <!-- Decorative orbs drawn by the same renderer style as the game -->
+        <GraphicsView x:Name="Decor" Grid.RowSpan="3" InputTransparent="True" />
+
+        <VerticalStackLayout Grid.Row="1" Spacing="18" VerticalOptions="Center">
+
+            <Label x:Name="TitleLabel" Text="Orb Catcher" Style="{StaticResource TitleLabel}" />
+
+            <Label Text="Catch the falling light. Dodge the embers."
+                   Style="{StaticResource BodyLabel}" />
+
+            <Border Stroke="#33FFFFFF" StrokeThickness="1" Background="#1AFFFFFF"
+                    Padding="20,14" HorizontalOptions="Center" Margin="0,8,0,8">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+                <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="32">
+                    <VerticalStackLayout>
+                        <Label Text="BEST" Style="{StaticResource BodyLabel}" FontSize="13" />
+                        <Label x:Name="BestLabel" Text="0" Style="{StaticResource HeadingLabel}"
+                               TextColor="{StaticResource Gold}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1">
+                        <Label Text="ROUNDS" Style="{StaticResource BodyLabel}" FontSize="13" />
+                        <Label x:Name="PlayedLabel" Text="0" Style="{StaticResource HeadingLabel}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Button x:Name="PlayButton" Text="Play" Style="{StaticResource PrimaryButton}"
+                    Clicked="OnPlayClicked" SemanticProperties.Hint="Starts a new round" />
+
+            <Button x:Name="HowToButton" Text="How to play" Style="{StaticResource SecondaryButton}"
+                    Clicked="OnHowToClicked" />
+
+            <Border x:Name="HowToPanel" IsVisible="False" Stroke="#33FFFFFF" Background="#1AFFFFFF"
+                    Padding="18" Margin="0,4,0,0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="8">
+                    <Label Style="{StaticResource BodyLabel}" HorizontalTextAlignment="Start"
+                           Text="Drag anywhere on the screen to slide your catcher left and right." />
+                    <Label Style="{StaticResource BodyLabel}" HorizontalTextAlignment="Start" TextColor="{StaticResource Gold}"
+                           Text="Gold orbs: 1 point. Let one fall past you and you lose a life." />
+                    <Label Style="{StaticResource BodyLabel}" HorizontalTextAlignment="Start" TextColor="{StaticResource Frost}"
+                           Text="Frost stars: 5 points. Rare and quick, no penalty if missed." />
+                    <Label Style="{StaticResource BodyLabel}" HorizontalTextAlignment="Start" TextColor="{StaticResource Ember}"
+                           Text="Red embers: catching one costs a life. Let them fall." />
+                    <Label Style="{StaticResource BodyLabel}" HorizontalTextAlignment="Start"
+                           Text="Every 10 catches in a row raises your score multiplier. Every 15 catches the sky speeds up. You have 3 lives." />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
