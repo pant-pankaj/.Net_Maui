@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="OrbCatcher.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:OrbCatcher.Pages"
+    Title="Orb Catcher"
+    Shell.NavBarIsVisible="False"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.BackgroundColor="{StaticResource Night}">
+
+    <ShellContent
+        Title="Orb Catcher"
+        ContentTemplate="{DataTemplate pages:StartPage}"
+        Route="start" />
+
+</Shell>
